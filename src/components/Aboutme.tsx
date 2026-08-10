@@ -1,11 +1,17 @@
 'use client'
 
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import { useData } from '../context/LanguageContext'
 
 export const Aboutme = () => {
   const { data } = useData()
   const { personal, ui } = data
+  const [cvUrl, setCvUrl] = useState(personal.cvUrl)
+
+  useEffect(() => {
+    setCvUrl(`${personal.cvUrl}?v=${Date.now()}`)
+  }, [personal.cvUrl])
 
   return (
     <section id="about" className="about">
@@ -55,7 +61,7 @@ export const Aboutme = () => {
           </div>
         </div>
 
-        <a href={personal.cvUrl} target="_blank" rel="noopener noreferrer" className="about__btn">
+        <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="about__btn">
           {ui.about.downloadCV}
         </a>
       </div>
