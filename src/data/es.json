@@ -18,6 +18,7 @@
   "skills": [
     { "icon": "devicon-react-original", "label": "React", "color": "#61dafb" },
     { "icon": "devicon-nextjs-plain", "label": "Next.js", "color": "#fff" },
+    { "icon": "devicon-angular-plain", "label": "Angular", "color": "#dd0031" },
     { "icon": "devicon-typescript-plain", "label": "TypeScript", "color": "#3178c6" },
     { "icon": "devicon-javascript-plain", "label": "JavaScript", "color": "#f7df1e" },
     { "icon": "devicon-nodejs-plain", "label": "Node.js", "color": "#339933" },
