@@ -16,7 +16,11 @@ export const Projects = () => {
       </div>
 
       <div className="projects__grid">
-        {projects.map(({ number, title, description, tags, github, live }) => (
+        {projects.map(({ number, title, description, tags, github, links, live }) => {
+          // Un proyecto puede tener varios repositorios (p. ej. front y backend): `links`.
+          const repos = links?.length ? links : [{ label: 'GitHub', url: github }]
+          const several = repos.length > 1
+          return (
           <div className="projects__card" key={number}>
             <span className="projects__card-number">{number}</span>
             <div className="projects__card-body">
@@ -29,15 +33,26 @@ export const Projects = () => {
               </div>
             </div>
             <div className="projects__card-links">
-              <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i className="fab fa-github"></i>
-              </a>
+              {repos.map(({ label, url }) => (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={several ? `GitHub ${label}` : 'GitHub'}
+                  className={several ? 'projects__link--labeled' : undefined}
+                >
+                  <i className="fab fa-github"></i>
+                  {several && <span>{label}</span>}
+                </a>
+              ))}
               <a href={live} target="_blank" rel="noopener noreferrer" aria-label="Live demo">
                 <i className="fas fa-external-link-alt"></i>
               </a>
             </div>
           </div>
-        ))}
+          )
+        })}
       </div>
     </section>
   )

@@ -145,6 +145,18 @@
       color: #e8524a;
     }
   }
+
+  // Varios repositorios en un mismo proyecto: ícono + «Front» / «Backend».
+  .projects__link--labeled {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    span {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+  }
 }
 
 @media (max-width: 991px) {
